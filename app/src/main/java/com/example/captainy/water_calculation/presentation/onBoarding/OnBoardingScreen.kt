@@ -17,11 +17,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.captainy.core.routes.Routes
 import com.example.captainy.water_calculation.presentation.WaterCalculationViewModel
+import com.example.captainy.water_calculation.presentation.onBoarding.sharedPreference.OnBoardingSharedPreference
 import kotlinx.coroutines.launch
 
 
@@ -40,6 +42,7 @@ fun OnBoardingScreen(
     val scope = rememberCoroutineScope()
     val isLastPage = pageState.currentPage == pages.lastIndex
     val isValid = waterCalculationViewModel.onBoardingValidation.collectAsState()
+    val context = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -91,6 +94,7 @@ fun OnBoardingScreen(
                 buttonText = if (isLastPage) "Get Started" else "Next",
                 onClick = {
                     if (isLastPage) {
+                        OnBoardingSharedPreference.saveOnBoardingState(context , true)
                         navController.navigate(Routes.WATER.name) {
                             popUpTo(Routes.WATERBOARDING.name) {
                                 inclusive = true

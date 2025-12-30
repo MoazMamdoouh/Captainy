@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -37,6 +38,7 @@ import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.captainy.R
 import com.example.captainy.core.routes.Routes
+import com.example.captainy.water_calculation.presentation.onBoarding.sharedPreference.OnBoardingSharedPreference
 
 
 @Composable
@@ -72,6 +74,7 @@ fun HomeScreen(navController: NavHostController) {
 @Composable
 fun FeaturesCard(featureName: String, navController: NavHostController) {
 
+    val context = LocalContext.current
     when (featureName) {
         "water" -> {
             val waterAnimation
@@ -89,6 +92,8 @@ fun FeaturesCard(featureName: String, navController: NavHostController) {
                 colors = CardDefaults.cardColors(containerColor = Color.White),
                 elevation = CardDefaults.cardElevation(20.dp) ,
                 onClick = {
+                    if (OnBoardingSharedPreference.getOnBoardingState(context))
+                        navController.navigate(Routes.WATER.toString())else
                     navController.navigate(Routes.WATERBOARDING.toString())
                 }
             ) {
