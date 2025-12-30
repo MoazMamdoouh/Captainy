@@ -1,11 +1,10 @@
-package com.example.captainy
+package com.example.captainy.core.mainActivity
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.example.captainy.presentation.home.HomeScreen
+import com.example.captainy.core.routes.NavGraph
 import com.example.captainy.ui.theme.CaptainyTheme
 
 class MainActivity : ComponentActivity() {
@@ -14,7 +13,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         setContent {
             CaptainyTheme {
-                HomeScreen()
+               NavGraph()
             }
         }
     }

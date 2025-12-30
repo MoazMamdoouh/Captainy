@@ -1,3 +1,22 @@
 <resources>
     <string name="app_name">Captainy</string>
+    <string name="water_section_onBoarding_intro_title">Welcome to Captainy Water calculation and reminder</string>
+    <string name="water_section_onBoarding_intro_short_words">Go next to know more</string>
+    <string name="water_section_onBoarding_middle_title">Get daily reminders to drink water</string>
+    <string name="water_section_onBoarding_middle_short_words">View your hydration history at a glance</string>
+    <string name="water_section_onBoarding_fill_the_form">Please Fill the Form </string>
+    <string name="water_section_onBoarding_height_place_holder">Enter Your Height </string>
+    <string name="water_section_onBoarding_height_label">Height</string>
+    <string name="water_section_onBoarding_weight_place_holder">Enter Your Weight </string>
+    <string name="water_section_onBoarding_weight_label">Weight</string>
+    <string name="water_section_onBoarding_age_place_holder">Enter Your Age </string>
+    <string name="water_section_onBoarding_age_label">Age</string>
+    <string name="water_section_onBoarding_workOut_checkBox">Do You Work Out ? </string>
+    <string name="water_section_onBoarding_creatine_checkBox"> Do You take creatine ? </string>
+    <string name="water_section_onBoarding_wokeUp_time_picker">Pick Your WokeUp Time</string>
+    <string name="water_section_onBoarding_openTimeDialog_time_picker">Open Timer :</string>
+    <string name="water_section_onBoarding_sleep_time_picker">Pick Your Sleep Time</string>
+    <string name="water_section_onBoarding_gender">Gender</string>
+    <string name="water_section_onBoarding_gender_male">Male</string>
+    <string name="water_section_onBoarding_gender_female">Female</string>
 </resources>
