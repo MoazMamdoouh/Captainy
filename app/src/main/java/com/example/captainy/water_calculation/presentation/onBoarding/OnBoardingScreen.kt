@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.captainy.core.routes.Routes
-import com.example.captainy.water_calculation.presentation.WaterCalculationViewModel
+import com.example.captainy.water_calculation.presentation.home.WaterCalculationViewModel
 import com.example.captainy.water_calculation.presentation.onBoarding.sharedPreference.OnBoardingSharedPreference
 import kotlinx.coroutines.launch
 
@@ -94,7 +94,7 @@ fun OnBoardingScreen(
                 buttonText = if (isLastPage) "Get Started" else "Next",
                 onClick = {
                     if (isLastPage) {
-                        OnBoardingSharedPreference.saveOnBoardingState(context , true)
+                        OnBoardingSharedPreference.saveOnBoardingState(context , false)
                         navController.navigate(Routes.WATER.name) {
                             popUpTo(Routes.WATERBOARDING.name) {
                                 inclusive = true

@@ -28,7 +28,9 @@ import com.example.captainy.R
 import com.example.captainy.ui.theme.babeBlue
 
 @Composable
-fun GenderDropDownMenu() {
+fun GenderDropDownMenu(
+    onClicked : (Int) -> Unit
+) {
 
     val expanded = remember { mutableStateOf(false) }
     val selectedGender = remember { mutableIntStateOf(R.string.water_section_onBoarding_gender) }
@@ -72,6 +74,7 @@ fun GenderDropDownMenu() {
                 onClick = {
                     selectedGender.intValue = R.string.water_section_onBoarding_gender_male
                     expanded.value = false
+                    onClicked(R.string.water_section_onBoarding_gender_male)
                 }
             )
 
@@ -80,6 +83,7 @@ fun GenderDropDownMenu() {
                 onClick = {
                     selectedGender.intValue = R.string.water_section_onBoarding_gender_female
                     expanded.value = false
+                    onClicked(R.string.water_section_onBoarding_gender_female)
                 }
             )
         }

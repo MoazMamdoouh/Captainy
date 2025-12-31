@@ -2,30 +2,25 @@ package com.example.captainy.water_calculation.presentation.onBoarding
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.captainy.R
-import com.example.captainy.ui.theme.babeBlue
-import com.example.captainy.water_calculation.presentation.WaterCalculationViewModel
+import com.example.captainy.water_calculation.presentation.home.WaterCalculationViewModel
 
 @Composable
 fun OnBoardingDataScreenUI(
@@ -41,20 +36,23 @@ fun OnBoardingDataScreenUI(
     val showSleepTimerDialog = remember { mutableStateOf(false) }
     val wokeUpTimeStr = remember { mutableStateOf("") }
     val sleepTimeStr = remember { mutableStateOf("") }
-
+    val genderStr = remember { mutableStateOf("") }
+    val context = LocalContext.current
     LaunchedEffect(
         heightStr.value,
         weightStr.value,
         ageStr.value,
         wokeUpTimeStr.value,
-        sleepTimeStr.value
+        sleepTimeStr.value ,
+        genderStr.value
     ) {
         waterCalculationViewModel.validation(
             heightStr.value,
             weightStr.value,
             ageStr.value,
             wokeUpTimeStr.value,
-            sleepTimeStr.value
+            sleepTimeStr.value ,
+            genderStr.value
         )
     }
 
@@ -130,13 +128,19 @@ fun OnBoardingDataScreenUI(
             onClick = { showSleepTimerDialog.value = true }
         )
         Spacer(Modifier.height(10.dp))
-        GenderDropDownMenu()
+
+        GenderDropDownMenu(
+            onClicked = {gender ->
+                genderStr.value = context.getString(gender)
+            }
+        )
 
     }
 
     if (showWokeUpTimerDialog.value) {
         TimePickerDialog(
-            onTimeSelected = { wokeUpTimeStr.value = "${it.hour}:${it.minute}" },
+            onTimeSelected = {userTime ->
+                wokeUpTimeStr.value = "${userTime.hour}:${userTime.minute}" },
             onDismiss = { showWokeUpTimerDialog.value = false }
         )
     }

@@ -1,4 +1,4 @@
-package com.example.captainy.water_calculation.presentation
+package com.example.captainy.water_calculation.presentation.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -15,7 +15,7 @@ import com.example.captainy.R
 
 
 @Composable
-fun WaterScreen(){
+fun HomeScreen(){
 
     Column(
         modifier = Modifier.fillMaxSize()
