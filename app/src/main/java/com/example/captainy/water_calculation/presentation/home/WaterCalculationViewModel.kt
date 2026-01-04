@@ -3,12 +3,12 @@ package com.example.captainy.water_calculation.presentation.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.captainy.water_calculation.domain.model.UserInfoEntity
-import com.example.captainy.water_calculation.domain.repo.WaterFeatureRepo
+import com.example.captainy.water_calculation.domain.repo.WaterCalculationRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 class WaterCalculationViewModel(
-   private val waterFeatureRepo: WaterFeatureRepo
+   private val waterCalculationRepo: WaterCalculationRepo
 ) : ViewModel() {
 
 
@@ -33,11 +33,11 @@ class WaterCalculationViewModel(
                      gender.isNotEmpty()
     }
 
-     fun calculateDailyWaterNeed(
+     fun insertUserInfo(
          weight : String,height : String, age : String , wokeUpTime : String , sleepTime : String
         ,gender : String , isWorkout : Boolean , isTakingCreatine : Boolean  ){
         viewModelScope.launch {
-            waterFeatureRepo.calculateDailyWaterNeed(
+            waterCalculationRepo.insertUserInfo(
                 UserInfoEntity(height , weight ,age,isWorkout , isTakingCreatine , wokeUpTime ,sleepTime ,gender)
             )
         }
