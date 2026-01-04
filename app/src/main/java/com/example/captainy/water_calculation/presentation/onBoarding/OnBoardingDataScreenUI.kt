@@ -56,6 +56,23 @@ fun OnBoardingDataScreenUI(
         )
     }
 
+    LaunchedEffect(
+        heightStr.value,
+        weightStr.value,
+        ageStr.value,
+        wokeUpTimeStr.value,
+        sleepTimeStr.value ,
+        genderStr.value ,
+        isWorkOut.value ,
+        isTakingCreatine.value
+    ) {
+        waterCalculationViewModel.calculateDailyWaterNeed(
+            weightStr.value , heightStr.value , ageStr.value , wokeUpTimeStr.value , sleepTimeStr.value ,
+            genderStr.value , isWorkOut.value , isTakingCreatine.value
+        )
+    }
+
+
     Column(
         modifier = Modifier
             .fillMaxSize()

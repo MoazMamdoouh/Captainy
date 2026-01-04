@@ -1,11 +1,14 @@
 package com.example.captainy.water_calculation.domain.model
 
-data class UserInfo(
+import androidx.room.Entity
+
+@Entity(tableName = "user_info")
+data class UserInfoEntity(
     val height : String ,
     val weight : String ,
     val age  : String ,
-    val isWorkOut : Boolean = false ,
-    val isTakingCreatine : Boolean = false ,
+    val isWorkOut : Boolean  ,
+    val isTakingCreatine : Boolean  ,
     val wokeUpTime : String ,
     val sleepTime : String ,
     val gender : String
