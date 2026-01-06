@@ -19,12 +19,13 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.captainy.R
 import com.example.captainy.water_calculation.presentation.home.WaterCalculationViewModel
 
 @Composable
 fun OnBoardingDataScreenUI(
-    waterCalculationViewModel: WaterCalculationViewModel
+    waterCalculationViewModel: WaterCalculationViewModel = hiltViewModel()
 ) {
 
     val heightStr = remember { mutableStateOf("") }

@@ -3,8 +3,11 @@ package com.example.captainy.water_calculation.data.repo
 import com.example.captainy.water_calculation.data.local.WaterCalculationLocalDataSource
 import com.example.captainy.water_calculation.domain.model.UserInfoEntity
 import com.example.captainy.water_calculation.domain.repo.WaterCalculationRepo
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import javax.inject.Inject
 
-class WaterCalculationRepoImpl(
+class WaterCalculationRepoImpl @Inject constructor(
     private val waterCalculationLocalDataSource: WaterCalculationLocalDataSource
 ) : WaterCalculationRepo {
     override suspend fun insertUserInfo(userInfoEntity: UserInfoEntity) {
@@ -12,7 +15,7 @@ class WaterCalculationRepoImpl(
     }
 
     override suspend fun getUserInfo(): UserInfoEntity {
-        TODO("Not yet implemented")
+        return waterCalculationLocalDataSource.getUserInfo().first()
     }
 
     override suspend fun calculateDailyWaterNeed(userInfoEntity: UserInfoEntity) {

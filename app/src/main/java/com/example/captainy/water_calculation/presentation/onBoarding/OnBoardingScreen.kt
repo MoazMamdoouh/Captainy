@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import com.example.captainy.core.routes.Routes
 import com.example.captainy.water_calculation.presentation.home.WaterCalculationViewModel
@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun OnBoardingScreen(
     navController: NavHostController ,
-    waterCalculationViewModel: WaterCalculationViewModel = viewModel()
+    waterCalculationViewModel: WaterCalculationViewModel = hiltViewModel()
 ) {
 
     val pages  = listOf(
@@ -55,7 +55,7 @@ fun OnBoardingScreen(
             beyondViewportPageCount = 0
         ) { index ->
             if (index == pages.lastIndex){
-                OnBoardingDataScreenUI(waterCalculationViewModel)
+                OnBoardingDataScreenUI(waterCalculationViewModel = waterCalculationViewModel)
             }
             else {
                 OnBoardingUI(pages[index] , pageState )
