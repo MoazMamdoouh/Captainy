@@ -19,4 +19,6 @@
     <string name="water_section_onBoarding_gender">Gender</string>
     <string name="water_section_onBoarding_gender_male">Male</string>
     <string name="water_section_onBoarding_gender_female">Female</string>
+    <string name="water_section_home_confirm">Confirm that you have just drink water</string>
+    <string name="water_section_home_record">Today Records </string>
 </resources>

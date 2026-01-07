@@ -1,47 +1,64 @@
 package com.example.captainy.water_calculation.presentation.home
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.captainy.R
-import com.example.captainy.water_calculation.domain.model.UserInfoEntity
-
 
 @Composable
 fun HomeScreen(waterCalculationViewModel: WaterCalculationViewModel = hiltViewModel()){
 
-    val userObj = waterCalculationViewModel.userInfoObj.collectAsState(
-        UserInfoEntity(1,"0","0","0",false ,false ,
-            "0","0","male")
+    val progress = waterCalculationViewModel.waterProgress.collectAsStateWithLifecycle()
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress.value,
+        animationSpec = tween(
+            durationMillis = 600,
+            easing = FastOutSlowInEasing
+        )
     )
-    LaunchedEffect(Unit) {
-        waterCalculationViewModel.getUserInfo()
-    }
     Column(
         modifier = Modifier.fillMaxSize()
-            .background(Color.White)
+            .background(Color.White) ,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Image(painterResource(R.drawable.talking_water_drop) , contentDescription = "water drop"
-         , modifier = Modifier.height(200.dp)
+         , modifier = Modifier.height(150.dp)
                 .fillMaxWidth())
 
-        Text(text = userObj.value.height)
-        Text(text = userObj.value.weight)
-        Text(text= userObj.value.age)
-        Text(text = userObj.value.gender)
-        Text(text = userObj.value.wokeUpTime)
+        Box(
+            contentAlignment = Alignment.Center
+        ) {
+            CircleProgress(animatedProgress)
+            DailyWater(waterCalculationViewModel)
+        }
+        Image(painter = painterResource(R.drawable.bleck_up_arrow) , contentDescription = "up-arrow"
+        , modifier = Modifier.padding(10.dp))
+        Text(stringResource(R.string.water_section_home_confirm))
+
+        Spacer(Modifier.height(8.dp))
+        DailyRecords()
     }
 }

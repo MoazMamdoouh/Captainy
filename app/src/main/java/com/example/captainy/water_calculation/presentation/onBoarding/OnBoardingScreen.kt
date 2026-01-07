@@ -94,7 +94,7 @@ fun OnBoardingScreen(
                 buttonText = if (isLastPage) "Get Started" else "Next",
                 onClick = {
                     if (isLastPage) {
-                        OnBoardingSharedPreference.saveOnBoardingState(context , false)
+                        OnBoardingSharedPreference.saveOnBoardingState(context , true)
                         navController.navigate(Routes.WATER.name) {
                             popUpTo(Routes.WATERBOARDING.name) {
                                 inclusive = true
