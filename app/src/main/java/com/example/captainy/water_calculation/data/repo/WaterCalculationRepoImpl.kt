@@ -1,6 +1,7 @@
 package com.example.captainy.water_calculation.data.repo
 
 import com.example.captainy.water_calculation.data.local.WaterCalculationLocalDataSource
+import com.example.captainy.water_calculation.domain.model.UserDailyRecord
 import com.example.captainy.water_calculation.domain.model.UserInfoEntity
 import com.example.captainy.water_calculation.domain.repo.WaterCalculationRepo
 import kotlinx.coroutines.flow.Flow
@@ -20,6 +21,14 @@ class WaterCalculationRepoImpl @Inject constructor(
 
     override suspend fun calculateDailyWaterNeed(userInfoEntity: UserInfoEntity) {
         TODO("Not yet implemented")
+    }
+
+    override suspend fun addNewDailyRecord(userDailyRecord: UserDailyRecord) {
+        waterCalculationLocalDataSource.addNEwDailyRecord(userDailyRecord)
+    }
+
+    override suspend fun getAllDailyRecords(): Flow<List<UserDailyRecord>> {
+        return waterCalculationLocalDataSource.getAllDailyRecords()
     }
 
 

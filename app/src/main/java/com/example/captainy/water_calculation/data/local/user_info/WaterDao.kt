@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import com.example.captainy.water_calculation.domain.model.UserDailyRecord
 import com.example.captainy.water_calculation.domain.model.UserInfoEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -11,8 +12,15 @@ import kotlinx.coroutines.flow.Flow
 interface WaterDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertUserInfo(userInfoEntity: UserInfoEntity)
+    suspend fun insertUserInfo(userInfoEntity: UserInfoEntity)
+
+    @Insert
+    suspend fun addNewDailyRecord(userDailyRecord: UserDailyRecord)
 
     @Query("SELECT * FROM user_info")
     fun getUserInfo() : Flow<UserInfoEntity>
+
+    @Query("SELECT * FROM daily_records")
+    fun getAllDailyRecords() : Flow<List<UserDailyRecord>>
+
 }

@@ -1,6 +1,7 @@
 package com.example.captainy.water_calculation.data.local
 
 import com.example.captainy.water_calculation.data.local.user_info.WaterDao
+import com.example.captainy.water_calculation.domain.model.UserDailyRecord
 import com.example.captainy.water_calculation.domain.model.UserInfoEntity
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
@@ -14,5 +15,13 @@ class WaterCalculationLocalDataSourceImpl @Inject constructor(
 
     override suspend fun getUserInfo(): Flow<UserInfoEntity> {
         return waterDao.getUserInfo()
+    }
+
+    override suspend fun addNEwDailyRecord(userDailyRecord: UserDailyRecord) {
+        waterDao.addNewDailyRecord(userDailyRecord)
+    }
+
+    override suspend fun getAllDailyRecords(): Flow<List<UserDailyRecord>> {
+        return waterDao.getAllDailyRecords()
     }
 }
