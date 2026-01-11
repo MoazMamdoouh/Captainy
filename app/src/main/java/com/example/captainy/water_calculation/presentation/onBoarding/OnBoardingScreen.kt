@@ -12,7 +12,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +46,7 @@ fun OnBoardingScreen(
     val isLastPage = pageState.currentPage == pages.lastIndex
     val isValid = waterCalculationViewModel.onBoardingValidation.collectAsState()
     val context = LocalContext.current
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -100,6 +104,7 @@ fun OnBoardingScreen(
                                 inclusive = true
                             }
                         }
+                        waterCalculationViewModel.getStart()
                     } else {
                         scope.launch {
                             pageState.animateScrollToPage(

@@ -18,12 +18,14 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,9 +53,8 @@ import com.example.captainy.water_calculation.domain.model.UserDailyRecord
 
         Card(
             modifier = Modifier
-                .padding(5.dp)
+                .padding(10.dp)
                 .height(200.dp)
-                .aspectRatio(3f)
                 .fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = Color.White),
             elevation = CardDefaults.cardElevation(20.dp)
@@ -68,20 +69,22 @@ import com.example.captainy.water_calculation.domain.model.UserDailyRecord
     }
  }
 
-// drop of water as image ,,, time ,,,, 100ml
 @Composable
 fun RecordCard(record: UserDailyRecord) {
 
     Row(
         modifier = Modifier.padding(10.dp)
-            .fillMaxSize()
+            .fillMaxSize() ,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Image(painter = painterResource(record.image) , contentDescription = "drop-of-water"
-         , modifier = Modifier.size(20.dp)
+         , modifier = Modifier.size(25.dp)
+                .padding(start = 5.dp , end =  0.dp, top =  0.dp , bottom =  0.dp)
         )
-        Spacer(Modifier.width(10.dp))
-        Text(text = "${record.hour} : ${record.minuet}" , fontSize = 20.sp )
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(40.dp))
+        Text(text = "${record.hour} : ${record.minuet}"
+            , fontSize = 20.sp , textAlign = TextAlign.Center)
+        Spacer(Modifier.weight(1f))
         Text(text = "100 ml" , fontSize = 20.sp )
     }
 }

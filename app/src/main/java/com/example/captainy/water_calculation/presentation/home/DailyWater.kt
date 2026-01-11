@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -21,16 +21,24 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.captainy.R
 import com.example.captainy.ui.theme.babeBlue
 
 @Composable
-fun DailyWater(waterCalculationViewModel: WaterCalculationViewModel) {
+fun DailyWater(waterCalculationViewModel: WaterCalculationViewModel, mills: State<Int>) {
 
     val progress = waterCalculationViewModel.waterProgress.collectAsStateWithLifecycle()
+    val dailyWaterNeed = waterCalculationViewModel.dailyWaterNeed.collectAsStateWithLifecycle()
+    val progressRatio = mills.value.toFloat() / dailyWaterNeed.value.toFloat()
+
+    LaunchedEffect(Unit) {
+        waterCalculationViewModel.getDailyWaterNeed()
+    }
     BoxWithConstraints(
         contentAlignment = Alignment.Center,
         modifier = Modifier.padding(20.dp)
@@ -45,10 +53,10 @@ fun DailyWater(waterCalculationViewModel: WaterCalculationViewModel) {
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Row {
-                    Text("800", color = babeBlue, fontSize = 30.sp)
-                    Text("/2340ml", fontSize = 30.sp)
+                    Text("${mills.value}", color = babeBlue, fontSize = 30.sp)
+                    Text("/${dailyWaterNeed.value}", fontSize = 30.sp)
                 }
-                Text("Daily Drink Target")
+                Text(text = stringResource(R.string.water_section_home_target))
             }
             Box(
                 modifier = Modifier
@@ -83,12 +91,13 @@ fun DailyWater(waterCalculationViewModel: WaterCalculationViewModel) {
                             close()
                         }
 
-                        drawPath(path, color = if (progress.value < 1f) babeBlue else Color.LightGray)
+                        drawPath(path, color = if (progress.value < progressRatio) babeBlue else Color.LightGray)
                     }
                     .pointerInput(Unit) {
                         detectTapGestures {
-                            waterCalculationViewModel.increaseWaterProgressBar()
-                        }
+                            if (progress.value < progressRatio) {
+                                waterCalculationViewModel.increaseWaterProgressBar()
+                            }                        }
                     },
                 contentAlignment = Alignment.Center
             ) {

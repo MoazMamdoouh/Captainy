@@ -14,5 +14,7 @@ data class UserInfoEntity(
     val isTakingCreatine : Boolean  ,
     val wokeUpTime : String ,
     val sleepTime : String ,
-    val gender : String
+    val gender : String ,
+    val progress : Float ,
+    val dailyMillyLiters : Int
 )

@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import com.example.captainy.water_calculation.domain.model.UserDailyRecord
 import com.example.captainy.water_calculation.domain.model.UserInfoEntity
 
-@Database(entities = [UserInfoEntity::class , UserDailyRecord::class] , version = 1)
+@Database(entities = [UserInfoEntity::class , UserDailyRecord::class]   , version = 1)
 abstract class UserInfoDataBase : RoomDatabase() {
 
     abstract fun waterDao() : WaterDao

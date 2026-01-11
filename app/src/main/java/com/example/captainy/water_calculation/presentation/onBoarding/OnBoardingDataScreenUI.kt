@@ -20,7 +20,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.captainy.R
+import com.example.captainy.water_calculation.domain.model.UserInfoEntity
 import com.example.captainy.water_calculation.presentation.home.WaterCalculationViewModel
 
 @Composable
@@ -39,6 +41,7 @@ fun OnBoardingDataScreenUI(
     val sleepTimeStr = remember { mutableStateOf("") }
     val genderStr = remember { mutableStateOf("") }
     val context = LocalContext.current
+    val isGettingStart = waterCalculationViewModel.isGettingStart.value
     LaunchedEffect(
         heightStr.value,
         weightStr.value,
@@ -56,24 +59,13 @@ fun OnBoardingDataScreenUI(
             genderStr.value
         )
     }
-
-    LaunchedEffect(
-        heightStr.value,
-        weightStr.value,
-        ageStr.value,
-        wokeUpTimeStr.value,
-        sleepTimeStr.value ,
-        genderStr.value ,
-        isWorkOut.value ,
-        isTakingCreatine.value
-    ) {
-        waterCalculationViewModel.insertUserInfo(
+    LaunchedEffect(isGettingStart) {
+        if (isGettingStart) waterCalculationViewModel.insertUserInfo(
             weightStr.value , heightStr.value , ageStr.value , wokeUpTimeStr.value , sleepTimeStr.value ,
             genderStr.value , isWorkOut.value , isTakingCreatine.value
         )
+        waterCalculationViewModel.resetGetStart()
     }
-
-
     Column(
         modifier = Modifier
             .fillMaxSize()

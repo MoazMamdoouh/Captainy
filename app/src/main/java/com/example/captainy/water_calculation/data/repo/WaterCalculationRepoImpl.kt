@@ -1,6 +1,7 @@
 package com.example.captainy.water_calculation.data.repo
 
 import com.example.captainy.water_calculation.data.local.WaterCalculationLocalDataSource
+import com.example.captainy.water_calculation.domain.model.ProgressAndMills
 import com.example.captainy.water_calculation.domain.model.UserDailyRecord
 import com.example.captainy.water_calculation.domain.model.UserInfoEntity
 import com.example.captainy.water_calculation.domain.repo.WaterCalculationRepo
@@ -14,15 +15,9 @@ class WaterCalculationRepoImpl @Inject constructor(
     override suspend fun insertUserInfo(userInfoEntity: UserInfoEntity) {
         waterCalculationLocalDataSource.insertUserInfo(userInfoEntity)
     }
-
-    override suspend fun getUserInfo(): UserInfoEntity {
-        return waterCalculationLocalDataSource.getUserInfo().first()
+    override suspend fun getUserInfo(): Flow<UserInfoEntity> {
+        return waterCalculationLocalDataSource.getUserInfo()
     }
-
-    override suspend fun calculateDailyWaterNeed(userInfoEntity: UserInfoEntity) {
-        TODO("Not yet implemented")
-    }
-
     override suspend fun addNewDailyRecord(userDailyRecord: UserDailyRecord) {
         waterCalculationLocalDataSource.addNEwDailyRecord(userDailyRecord)
     }
@@ -31,5 +26,12 @@ class WaterCalculationRepoImpl @Inject constructor(
         return waterCalculationLocalDataSource.getAllDailyRecords()
     }
 
+    override suspend fun getProgressAndMills(): Flow<ProgressAndMills> {
+        return waterCalculationLocalDataSource.getProgressAndMills()
+    }
+
+    override suspend fun updateProgressAndMills(progress: Float, mills: Int) {
+        waterCalculationLocalDataSource.updateProgressAndMills(progress , mills)
+    }
 
 }

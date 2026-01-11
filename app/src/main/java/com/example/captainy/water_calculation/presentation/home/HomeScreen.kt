@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,13 +30,17 @@ import com.example.captainy.R
 fun HomeScreen(waterCalculationViewModel: WaterCalculationViewModel = hiltViewModel()){
 
     val progress = waterCalculationViewModel.waterProgress.collectAsStateWithLifecycle()
+    val mills = waterCalculationViewModel.waterInMills.collectAsStateWithLifecycle()
     val animatedProgress by animateFloatAsState(
         targetValue = progress.value,
         animationSpec = tween(
-            durationMillis = 600,
+            durationMillis = 800,
             easing = FastOutSlowInEasing
         )
     )
+    LaunchedEffect(Unit) {
+        waterCalculationViewModel.getProgressAndMills()
+    }
     Column(
         modifier = Modifier.fillMaxSize()
             .background(Color.White) ,
@@ -49,7 +54,7 @@ fun HomeScreen(waterCalculationViewModel: WaterCalculationViewModel = hiltViewMo
             contentAlignment = Alignment.Center
         ) {
             CircleProgress(animatedProgress)
-            DailyWater(waterCalculationViewModel)
+            DailyWater(waterCalculationViewModel , mills)
         }
         Image(painter = painterResource(R.drawable.bleck_up_arrow) , contentDescription = "up-arrow"
         , modifier = Modifier.padding(10.dp))
